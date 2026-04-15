@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "My Local Extension",
+  "version": "1.0",
+  "description": "Custom UI styling extension.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting"],
+  "commands": {
+    "toggle_fullscreen": {
+      "suggested_key": {
+        "default": "Alt+F",
+        "mac": "Command+Shift+F"
+      },
+      "description": "Toggle Full Screen"
+    },
+    "toggle_bars": {
+      "suggested_key": {
+        "default": "Alt+B",
+        "mac": "Command+Shift+B"
+      },
+      "description": "Toggle UI Bars"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["globe-icon.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
